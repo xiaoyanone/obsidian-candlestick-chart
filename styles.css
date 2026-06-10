@@ -1,0 +1,72 @@
+/* ── Title bar ── */
+.candlestick-chart-title {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 4px 8px;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.candlestick-chart-symbol {
+  font-weight: 700;
+  color: var(--text-normal);
+  font-size: 14px;
+}
+
+.candlestick-chart-range {
+  font-size: 12px;
+}
+
+/* ── Full-size view: edge-to-edge canvas ── */
+.workspace-leaf-content[data-type="candlestick-chart-view"] {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+.workspace-leaf-content[data-type="candlestick-chart-view"] .view-content {
+  padding: 0 !important;
+  margin: 0 !important;
+}
+
+/* ── Hide empty left price-scale column ── */
+.tv-lightweight-charts td:first-child {
+  display: none !important;
+}
+
+/* ── Code block: ensure parent containers don't clip the chart ── */
+.block-language-candlestick {
+  overflow: visible !important;
+}
+
+.block-language-candlestick pre {
+  overflow: visible !important;
+}
+
+.candlestick-chart-wrapper {
+  overflow: visible;
+}
+
+.candlestick-chart {
+  overflow: visible;
+}
+
+.candlestick-chart-container {
+  margin: 0;
+  padding: 0;
+  border: none;
+}
+
+/* ── Error state ── */
+.candlestick-chart-error {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  padding: 16px;
+  color: var(--text-muted);
+  font-size: 14px;
+  border: 1px dashed var(--background-modifier-border);
+  border-radius: 8px;
+  background: var(--background-secondary);
+}

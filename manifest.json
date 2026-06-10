@@ -1,0 +1,9 @@
+{
+  "id": "obsidian-candlestick-chart",
+  "name": "Candlestick Chart",
+  "version": "1.0.0",
+  "minAppVersion": "1.5.0",
+  "description": "Display TradingView candlestick charts from .candlestick.json files in your vault.",
+  "author": "",
+  "isDesktopOnly": false
+}
