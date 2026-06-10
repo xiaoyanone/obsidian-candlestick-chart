@@ -19,7 +19,7 @@ Search "Candlestick Chart" in Obsidian's Community Plugins browser (once listed)
 
 ### Manual
 
-Download `main.js`, `manifest.json`, `styles.css` from [releases](https://github.com/your-username/obsidian-candlestick-chart/releases) and place them in:
+Download `main.js`, `manifest.json`, `styles.css` from [releases](https://github.com/xiaoyanone/obsidian-candlestick-chart/releases) and place them in:
 
 ```
 <vault>/.obsidian/plugins/obsidian-candlestick-chart/
@@ -91,7 +91,7 @@ Double-click any `.candlestick.json` to open it as a full-size chart view.
 ## Development
 
 ```bash
-git clone https://github.com/your-username/obsidian-candlestick-chart.git
+git clone https://github.com/xiaoyanone/obsidian-candlestick-chart.git
 cd obsidian-candlestick-chart
 npm install
 npm run dev    # Watch mode
