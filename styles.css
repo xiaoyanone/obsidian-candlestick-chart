@@ -18,6 +18,12 @@
   font-size: 12px;
 }
 
+.candlestick-chart-desc {
+  font-size: 11px;
+  color: var(--text-faint);
+  margin-top: 2px;
+}
+
 /* ── Full-size view: edge-to-edge canvas ── */
 .workspace-leaf-content[data-type="candlestick-chart-view"] {
   padding: 0 !important;
@@ -34,15 +40,6 @@
   display: none !important;
 }
 
-/* ── Code block: ensure parent containers don't clip the chart ── */
-.block-language-candlestick {
-  overflow: visible !important;
-}
-
-.block-language-candlestick pre {
-  overflow: visible !important;
-}
-
 .candlestick-chart-wrapper {
   overflow: visible;
 }
@@ -51,10 +48,13 @@
   overflow: visible;
 }
 
-.candlestick-chart-container {
-  margin: 0;
-  padding: 0;
-  border: none;
+/* ── Code block: ensure parent containers don't clip the chart ── */
+.block-language-candlestick {
+  overflow: visible !important;
+}
+
+.block-language-candlestick pre {
+  overflow: visible !important;
 }
 
 /* ── Error state ── */

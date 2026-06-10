@@ -9,6 +9,8 @@ export interface IndicatorConfig {
 
 export interface CandlestickJson {
   symbol: string;
+  description?: string;
+  precision?: number;
   period?: string;
   interval?: string;
   data: CandlestickData<Time>[];

@@ -31,13 +31,16 @@ export class ChartRenderer {
 
     const wrapper = container.createDiv({ cls: 'candlestick-chart-wrapper' });
 
-    // Title bar: symbol + period
+    // Title bar: symbol + description + interval range
     const firstTime = json.data[0]?.time;
     const lastTime = json.data[json.data.length - 1]?.time;
     const interval = json.interval ? ` · ${json.interval}` : '';
     const titleBar = wrapper.createDiv({ cls: 'candlestick-chart-title' });
     titleBar.createSpan({ text: json.symbol, cls: 'candlestick-chart-symbol' });
     titleBar.createSpan({ text: `${interval}  ${firstTime} → ${lastTime}`, cls: 'candlestick-chart-range' });
+    if (json.description) {
+      titleBar.createDiv({ text: json.description, cls: 'candlestick-chart-desc' });
+    }
 
     const chartEl = wrapper.createDiv({ cls: 'candlestick-chart' });
 
@@ -67,6 +70,8 @@ export class ChartRenderer {
     });
 
     const { upColor, downColor } = this.cfg;
+    const precision = json.precision ?? 2;
+    const minMove = Math.pow(10, -precision);
     const candleSeries = this.chart.addSeries(CandlestickSeries, {
       upColor, downColor,
       borderUpColor: upColor,
@@ -75,7 +80,7 @@ export class ChartRenderer {
       wickDownColor: downColor,
       borderVisible: this.cfg.borderVisible,
       wickVisible: this.cfg.wickVisible,
-      priceFormat: { type: 'price', precision: 2, minMove: 0.01 },
+      priceFormat: { type: 'price', precision, minMove },
     });
     candleSeries.setData(json.data);
     candleSeries.priceScale().applyOptions({

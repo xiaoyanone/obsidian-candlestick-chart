@@ -27,7 +27,7 @@ Download `main.js`, `manifest.json`, `styles.css` from [releases](https://github
 
 ## Usage
 
-Add a fenced code block with language `candlestick`, pointing to a `.candlestick.json` file in your vault:
+Use a fenced code block with language `candlestick`, pointing to a `.candlestick.json` file in your vault:
 
 ````markdown
 ```candlestick
@@ -35,7 +35,7 @@ Trading-Log/Attachments/AAPL.candlestick.json
 ```
 ````
 
-The chart renders in both **Reading mode** and **Live Preview**.
+The chart renders inline in both **Reading mode** and **Live Preview**.
 
 Double-click any `.candlestick.json` to open it as a full-size chart view.
 
@@ -46,13 +46,15 @@ Double-click any `.candlestick.json` to open it as a full-size chart view.
 ```json
 {
   "symbol": "AAPL",
+  "description": "抓取时间: 2026-06-10 16:00 EST",
+  "precision": 2,
   "period": "1mo",
   "interval": "1d",
   "data": [
     { "time": "2026-01-06", "open": 150.23, "high": 152.48, "low": 149.87, "close": 151.32 }
   ],
   "indicators": {
-    "sma_20": {
+    "sma_50": {
       "data": [{ "time": "2026-01-06", "value": 148.5 }],
       "color": "#2962FF",
       "visible": true
@@ -68,10 +70,16 @@ Double-click any `.candlestick.json` to open it as a full-size chart view.
 |-------|----------|-------------|
 | `symbol` | Yes | Ticker symbol |
 | `data` | Yes | OHLC candles (`time`, `open`, `high`, `low`, `close`) |
+| `precision` | No | Decimal places for price display (default `2`; forex use `4`–`5`) |
+| `description` | No | Free-text shown under the title bar (e.g. "Fetched 2026-06-10 16:00 EST") |
 | `period` | No | Display label (e.g. `1mo`, `3mo`) |
 | `interval` | No | Display label (e.g. `1d`, `1h`) |
 | `indicators` | No | Line overlays — any key renders as a line. `color` and `visible` are optional per indicator. |
 | `volume` | No | Volume bars (`time`, `value`) |
+
+### Time Format
+
+`time` fields accept **ISO date strings** like `"2026-01-06"` or `"2026-06-10T09:30:00Z"`. The chart automatically scales the time axis.
 
 ## Settings
 
