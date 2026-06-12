@@ -5,9 +5,27 @@ import {
   LineSeries,
 } from 'lightweight-charts';
 import { ColorType, CrosshairMode } from 'lightweight-charts';
-import type { IChartApi, LineData, Time } from 'lightweight-charts';
+import type { IChartApi, LineData, Time, UTCTimestamp } from 'lightweight-charts';
 import type { CandlestickSettings } from './settings';
 import type { CandlestickJson } from './types';
+
+/** Convert ISO date-time strings ("2024-06-10T09:30:00Z", "2024-06-10 09:30") to Unix timestamps (seconds).
+ *  lightweight-charts requires number times for intraday data; plain "YYYY-MM-DD" strings only work for daily. */
+function toTimestamp(t: Time): Time {
+  if (typeof t === 'number') return t;
+  if (typeof t === 'string') {
+    // Already a bare date key — keep as-is for daily charts.
+    if (/^\d{4}-\d{2}-\d{2}$/.test(t)) return t;
+    const ms = Date.parse(t);
+    if (!Number.isNaN(ms)) return Math.floor(ms / 1000) as UTCTimestamp;
+    return t;
+  }
+  return t;
+}
+
+function normalizeTime<T extends { time: Time }>(items: T[]): T[] {
+  return items.map(item => ({ ...item, time: toTimestamp(item.time) }));
+}
 
 function getObsidianColors() {
   const style = getComputedStyle(document.body);
@@ -82,7 +100,7 @@ export class ChartRenderer {
       wickVisible: this.cfg.wickVisible,
       priceFormat: { type: 'price', precision, minMove },
     });
-    candleSeries.setData(json.data);
+    candleSeries.setData(normalizeTime(json.data));
     candleSeries.priceScale().applyOptions({
       scaleMargins: { top: 0.1, bottom: 0.1 },
     });
@@ -112,7 +130,7 @@ export class ChartRenderer {
         const series = this.chart.addSeries(LineSeries, {
           color, priceLineVisible: false, lastValueVisible: true,
         });
-        series.setData(ind.data as LineData<Time>[]);
+        series.setData(normalizeTime(ind.data) as LineData<Time>[]);
       }
     }
 
@@ -122,7 +140,7 @@ export class ChartRenderer {
         priceFormat: { type: 'volume' },
         priceScaleId: 'volume',
       }, 1);
-      volumeSeries.setData(json.volume);
+      volumeSeries.setData(normalizeTime(json.volume));
       this.chart.priceScale('volume').applyOptions({
         scaleMargins: { top: 0.8, bottom: 0 },
         visible: false,
