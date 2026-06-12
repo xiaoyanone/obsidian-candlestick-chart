@@ -1,6 +1,6 @@
 {
   "name": "obsidian-candlestick-chart",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Display TradingView candlestick charts from .candlestick.json files in your Obsidian vault.",
   "main": "main.js",
   "type": "module",

@@ -79,7 +79,10 @@ Double-click any `.candlestick.json` to open it as a full-size chart view.
 
 ### Time Format
 
-`time` fields accept **ISO date strings** like `"2026-01-06"` or `"2026-06-10T09:30:00Z"`. The chart automatically scales the time axis.
+`time` fields accept:
+- **Date strings** (`"2026-01-06"`) for daily and longer intervals
+- **Unix timestamps** (seconds, e.g. `1704067200`) for intraday data
+- **ISO 8601 strings** (`"2026-06-10T09:30:00Z"`) — automatically converted to timestamps for intraday display
 
 ## Settings
 
